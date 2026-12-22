@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description:
       "Add line items, pick a template and download a print-ready invoice PDF in under two minutes. Free, no signup, private.",
     url: "/invoice",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "InvoicePilot invoice generator" }],
   },
 };
 

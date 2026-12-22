@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "Three print-ready invoice templates and six profession presets. Free to customise and download as a PDF.",
     url: "/templates",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "InvoicePilot templates" }],
   },
 };
 

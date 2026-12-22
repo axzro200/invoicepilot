@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     description:
       "Free forever for unlimited invoices. Pro is a one-time $19 upgrade with no watermark, your logo and custom brand colours.",
     url: "/pricing",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "InvoicePilot pricing" }],
   },
 };
 

@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Practical, no-fluff guides on freelance invoicing, payment terms and getting paid faster.",
     url: "/guides",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "InvoicePilot invoicing guides" }],
   },
 };
 
