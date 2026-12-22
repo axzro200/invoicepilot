@@ -1,0 +1,641 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype",
+    Palatino, "Book Antiqua", Georgia, serif;
+
+  --color-cream: #f8f5ef;
+  --color-paper: #fffdf9;
+  --color-ink: #14201c;
+  --color-muted: #5c6862;
+  --color-line: #e6e0d4;
+  --color-accent: #0f7a5f;
+  --color-accent-dark: #0b5e49;
+  --color-accent-soft: #e3f1eb;
+  --color-gold: #b87a22;
+  --color-gold-soft: #fbf1df;
+
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+  --animate-float-slower: float-slow 9s ease-in-out infinite 1.5s;
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+}
+
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(20, 32, 28, 0.11) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+@utility bg-dot-grid-light {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 253, 249, 0.14) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+}
+
+/* Subtle content swap animation for the interactive hero preview. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-swap {
+    animation: hero-swap 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes hero-swap {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* Scroll-driven reveal — pure CSS, progressively enhanced in modern browsers. */
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 28%;
+      }
+
+      .reveal-soft {
+        animation: reveal-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+
+      @keyframes reveal-up {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes reveal-fade {
+        from {
+          opacity: 0.35;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
+    color-scheme: light;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Invoice document — shared by the live preview, print output and     */
+/* marketing demos. All sizes use container query units so the A4      */
+/* layout scales perfectly from a phone preview to a printed page.     */
+/* ------------------------------------------------------------------ */
+
+.inv-paper {
+  container-type: inline-size;
+  width: 100%;
+  background: #ffffff;
+  color: #17201c;
+  font-family: var(--font-sans);
+  font-size: 1.62cqw;
+  line-height: 1.45;
+  color-scheme: light;
+  font-feature-settings: normal;
+  --inv-accent: #0f7a5f;
+}
+
+.inv-doc {
+  display: flex;
+  flex-direction: column;
+  min-height: 141.4cqw;
+  padding: 7.6cqw 7.8cqw 5.6cqw;
+}
+
+.inv-doc > * {
+  flex-shrink: 0;
+}
+
+/* Header */
+
+.inv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4cqw;
+}
+
+.inv-from {
+  min-width: 0;
+  max-width: 56%;
+}
+
+.inv-logo {
+  display: block;
+  max-height: 9.5cqw;
+  max-width: 36cqw;
+  object-fit: contain;
+  margin-bottom: 1.8cqw;
+}
+
+.inv-from-name {
+  font-size: 3.05cqw;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.inv-from-lines {
+  margin-top: 1.25cqw;
+  font-size: 1.5cqw;
+  line-height: 1.55;
+  color: #5a6560;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.inv-meta {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.inv-title {
+  font-size: 4.3cqw;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--inv-accent);
+  margin-bottom: 1.9cqw;
+}
+
+.inv-meta-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.8cqw;
+  font-size: 1.52cqw;
+  line-height: 1.75;
+}
+
+.inv-meta-row span {
+  color: #6b756f;
+}
+
+.inv-meta-row strong {
+  min-width: 14cqw;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Parties */
+
+.inv-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4cqw;
+  margin-top: 4.6cqw;
+  padding-top: 3.6cqw;
+  border-top: 0.14cqw solid #e9e5dd;
+}
+
+.inv-eyebrow {
+  font-size: 1.22cqw;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--inv-accent);
+  margin-bottom: 1cqw;
+}
+
+.inv-party-name {
+  font-size: 1.95cqw;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.inv-party-lines {
+  margin-top: 0.6cqw;
+  font-size: 1.5cqw;
+  color: #5a6560;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.inv-po {
+  text-align: right;
+}
+
+/* Line items */
+
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 4.4cqw;
+}
+
+.inv-table th {
+  padding: 0 0 1.2cqw;
+  font-size: 1.2cqw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5a6560;
+  text-align: left;
+  border-bottom: 0.2cqw solid #17201c;
+}
+
+.inv-table td {
+  padding: 1.8cqw 0;
+  font-size: 1.58cqw;
+  line-height: 1.45;
+  vertical-align: top;
+  border-bottom: 0.12cqw solid #ece8e1;
+}
+
+.inv-table .col-desc {
+  width: auto;
+  padding-right: 2.4cqw;
+  overflow-wrap: anywhere;
+}
+
+.inv-table .col-qty {
+  width: 11%;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-table .col-rate {
+  width: 19%;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-table .col-amt {
+  width: 22%;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-table th.col-qty,
+.inv-table th.col-rate,
+.inv-table th.col-amt {
+  text-align: right;
+}
+
+.inv-table td.inv-empty {
+  padding: 4.5cqw 0;
+  text-align: center;
+  color: #8b938f;
+}
+
+/* Totals */
+
+.inv-summary {
+  margin-left: auto;
+  width: 48%;
+  margin-top: 2.4cqw;
+}
+
+.inv-sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 0.85cqw 0;
+  font-size: 1.55cqw;
+}
+
+.inv-sum-row span:first-child {
+  color: #5a6560;
+}
+
+.inv-sum-row span:last-child {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-grand {
+  margin-top: 1.2cqw;
+  padding-top: 1.7cqw;
+  border-top: 0.22cqw solid #17201c;
+  font-size: 2.05cqw;
+  font-weight: 700;
+}
+
+.inv-grand span:first-child {
+  color: #17201c;
+  font-weight: 700;
+}
+
+.inv-grand span:last-child {
+  color: var(--inv-accent);
+}
+
+/* Footer blocks */
+
+.inv-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4cqw;
+  margin-top: 5cqw;
+}
+
+.inv-block-title {
+  font-size: 1.2cqw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--inv-accent);
+  margin-bottom: 0.9cqw;
+}
+
+.inv-block-text {
+  font-size: 1.48cqw;
+  line-height: 1.58;
+  color: #3f4a45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.inv-terms {
+  margin-top: 3.6cqw;
+  font-size: 1.4cqw;
+  line-height: 1.55;
+  color: #6b756f;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.inv-terms strong {
+  font-weight: 600;
+  color: #49534e;
+}
+
+.inv-end {
+  margin-top: auto;
+  padding-top: 4.5cqw;
+}
+
+.inv-thanks {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.85cqw;
+  color: #5a6560;
+}
+
+.inv-watermark {
+  margin-top: 2.2cqw;
+  padding-top: 1.5cqw;
+  border-top: 0.12cqw solid #ece8e1;
+  text-align: center;
+  font-size: 1.22cqw;
+  letter-spacing: 0.04em;
+  color: #98a19c;
+}
+
+/* Template: Classic */
+
+.inv-classic .inv-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-size: 4.6cqw;
+}
+
+.inv-classic .inv-parties {
+  border-top-color: var(--inv-accent);
+  border-top-width: 0.22cqw;
+}
+
+.inv-classic .inv-table th {
+  border-bottom-color: var(--inv-accent);
+  color: var(--inv-accent);
+}
+
+/* Template: Modern */
+
+.inv-modern::before {
+  content: "";
+  display: block;
+  height: 2.1cqw;
+  background: var(--inv-accent);
+}
+
+.inv-modern .inv-doc {
+  min-height: calc(141.4cqw - 2.1cqw);
+  padding-top: 7cqw;
+}
+
+.inv-modern .inv-title {
+  display: inline-block;
+  background: var(--inv-accent);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 2.5cqw;
+  letter-spacing: 0.16em;
+  padding: 1.05cqw 2cqw;
+  border-radius: 0.9cqw;
+  margin-bottom: 2cqw;
+}
+
+.inv-modern .inv-parties {
+  background: color-mix(in srgb, var(--inv-accent) 7%, #ffffff);
+  border-top: 0;
+  border-radius: 1.2cqw;
+  padding: 2.8cqw 3cqw;
+  margin-top: 3.6cqw;
+}
+
+.inv-modern .inv-table th {
+  border-bottom-color: var(--inv-accent);
+  color: var(--inv-accent);
+}
+
+.inv-modern .inv-summary {
+  width: 52%;
+  margin-top: 2.8cqw;
+  padding: 2.2cqw 3cqw 2.4cqw;
+  border-radius: 1.4cqw;
+  background: color-mix(in srgb, var(--inv-accent) 6%, #ffffff);
+}
+
+.inv-modern .inv-grand {
+  border-top-color: var(--inv-accent);
+}
+
+/* Template: Minimal */
+
+.inv-minimal .inv-title {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 4.2cqw;
+  letter-spacing: 0.3em;
+  color: #17201c;
+}
+
+.inv-minimal .inv-eyebrow,
+.inv-minimal .inv-block-title {
+  color: #17201c;
+  letter-spacing: 0.2em;
+}
+
+.inv-minimal .inv-parties {
+  border-top-color: #17201c;
+  border-top-width: 0.14cqw;
+}
+
+.inv-minimal .inv-table th {
+  color: #17201c;
+  border-bottom-color: #17201c;
+}
+
+.inv-minimal .inv-summary {
+  width: 46%;
+}
+
+.inv-minimal .inv-grand {
+  border-top-color: #17201c;
+}
+
+.inv-minimal .inv-grand span:last-child {
+  color: #17201c;
+}
+
+/* ------------------------------------------------------------------ */
+/* Print: only the invoice paper is printed, at true A4 size.          */
+/* Element ancestors of #invoice-paper carry .print-reset; every other */
+/* part of the page is removed so it cannot create blank pages.        */
+/* ------------------------------------------------------------------ */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body:has(#invoice-paper) :not(:has(#invoice-paper)):not(#invoice-paper):not(#invoice-paper *) {
+    display: none !important;
+  }
+
+  .print-reset {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #invoice-paper {
+    position: static !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  #invoice-paper,
+  #invoice-paper * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #invoice-paper .inv-head,
+  #invoice-paper .inv-table tr,
+  #invoice-paper .inv-summary,
+  #invoice-paper .inv-blocks,
+  #invoice-paper .inv-terms {
+    break-inside: avoid;
+  }
+}

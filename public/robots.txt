@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://invoicepilot.example/sitemap.xml
