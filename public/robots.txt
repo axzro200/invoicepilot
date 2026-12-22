@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://invoicepilot.example/sitemap.xml
+Sitemap: https://invoicepilot-one.vercel.app/sitemap.xml

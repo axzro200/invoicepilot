@@ -3,6 +3,13 @@
 InvoicePilot is a static-friendly Next.js 16 app. These are the exact steps used
 to put the first version online.
 
+- Live site: https://invoicepilot-one.vercel.app
+- Repository: https://github.com/axzro200/invoicepilot (private)
+- Vercel project: `sak085128-5301/invoicepilot`, connected to the GitHub repo, so
+  every push to `main` redeploys production.
+- `NEXT_PUBLIC_SITE_URL` is set to the live URL in the Vercel Production env.
+- `NEXT_PUBLIC_CONTACT_EMAIL` is still the placeholder; set it before launch.
+
 ## GitHub
 
 The repository is private by default. The committed tree excludes

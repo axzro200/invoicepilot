@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://invoicepilot.example/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://invoicepilot.example/invoice/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://invoicepilot.example/templates/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://invoicepilot.example/pricing/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://invoicepilot.example/guides/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://invoicepilot.example/guides/how-to-invoice-as-a-freelancer/</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://invoicepilot.example/guides/invoice-payment-terms-explained/</loc><lastmod>2026-10-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://invoicepilot.example/guides/what-to-include-on-an-invoice/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://invoicepilot.example/privacy/</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://invoicepilot.example/terms/</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/invoice/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/templates/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/pricing/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/guides/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/guides/how-to-invoice-as-a-freelancer/</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/guides/invoice-payment-terms-explained/</loc><lastmod>2026-10-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/guides/what-to-include-on-an-invoice/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/privacy/</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://invoicepilot-one.vercel.app/terms/</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>
